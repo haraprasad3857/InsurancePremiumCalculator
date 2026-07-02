@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../InsurancePremiumCalculator.Tests/InsurancePremiumCalculator.Tests.csproj" Id="42097c63-0cdd-4d19-a833-c83f55f5c5f7" />
+  <Project Path="InsurancePremiumCalculator.csproj" />
+</Solution>

@@ -1,0 +1,68 @@
+﻿@model InsurancePremiumCalculator.Models.MemberViewModel
+
+@{
+    ViewData["Title"] = "Insurance Premium Calculator";
+}
+
+<h2>Insurance Premium Calculator</h2>
+
+<form asp-action="Index" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AgeNextBirthday"></label>
+        <input asp-for="AgeNextBirthday" class="form-control" id="age" />
+        <span asp-validation-for="AgeNextBirthday" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DateOfBirth"></label>
+        <input asp-for="DateOfBirth" type="date" class="form-control" />
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Occupation"></label>
+
+        <select asp-for="Occupation" class="form-select" id="occupation">
+            <option value="">Select Occupation</option>
+
+            @foreach (var occupation in ViewBag.Occupations)
+            {
+                <option value="@occupation.Name">@occupation.Name</option>
+            }
+        </select>
+
+        <span asp-validation-for="Occupation" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DeathSumInsured"></label>
+        <input asp-for="DeathSumInsured" class="form-control" id="deathCover" />
+        <span asp-validation-for="DeathSumInsured" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Monthly Premium</label>
+        <input asp-for="MonthlyPremium" class="form-control" readonly id="premium" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Calculate
+    </button>
+
+</form>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="~/js/premium.js"></script>
+}
